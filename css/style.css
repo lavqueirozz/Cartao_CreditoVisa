@@ -1,0 +1,148 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+section{
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background: #121321;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    perspective: 1000px; /*da profundidade para elementos 3D*/
+}
+section::before{
+    content: "";
+    position: absolute;
+    height: 240px;
+    width: 240px;
+    border-radius: 50%;
+    transform: translate(-150px, -100px); /*serve pra girar o elemento */
+    background: linear-gradient(90deg, #160577, #f3f5f5); /*Da degrade para o elemento*/
+}
+
+section::after {
+  content: "";
+  position: absolute;
+  height: 240px;
+  width: 240px;
+  border-radius: 50%;
+  transform: translate(150px, 100px);
+  background: linear-gradient(90deg, #9c27b0, #f3f5f5);
+}
+
+.container {
+  position: relative;
+  height: 225px;
+  width: 375px;
+  z-index: 100;
+  transition: 0.6s;
+  transform-style: preserve-3d;
+}
+.container:hover {
+  transform: rotateY(180deg); /*faz o cartão dar meia volta*/
+}
+.container .frente-card{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    padding: 25px;
+    border-radius: 25px;
+    backdrop-filter: blur(25px); /* Deixa o cartão com efeito desfocado */
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backface-visibility: hidden; /*controla o verso do elemento 3D */
+    transform-style: preserve-3d; /*transforma os elementos (texto,logo,etc) em 3D tambem*/
+}
+.frente-card{
+  backface-visibility: hidden;
+}
+.frente-card header,
+.frente-card .logo{
+  display: flex;
+  align-items: center;
+}
+.frente-card header{
+  justify-content: space-between;
+}
+.frente-card .logo img{
+  width: 48px;
+  margin-right: 10px;
+}
+h5{
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.frente-card .chip{
+  width: 50px;
+}
+.frente-card .detalhes-card{
+  display: flex;
+  margin-top: 40px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+h6{
+  font-size: 10px;
+  font-weight: 400;
+}
+h5.numero{
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+h5.nome{
+  margin-top: 20px;
+}
+.verso-card{
+  border: none;
+  padding: 15px 25px 25px 25px;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  backdrop-filter: blur(25px); /* Deixa o cartão com efeito desfocado */
+  border-radius: 25px;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+.verso-card h6{
+  font-size: 8px;
+}
+.verso-card .linha-magnetica{
+  position: absolute;
+  top: 40px;
+  left: 0;
+  height: 45px;
+  width: 100%;
+  background: #000;
+}
+.verso-card .assinatura{
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 80px;
+  height: 40px;
+  width: 85%;
+  border-radius: 6px;
+  background: repeating-linear-gradient(#fff,#fff 3px, #efefef 0px, #efefef 9px);
+}
+.assinatura {
+  color: #000;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background-color: #fff;
+  margin-right: -30px;
+  z-index: -1; /* Faz a assinatura ficar por tras dos elementos */
+}
+.verso-card h5{
+  font-size: 8px;
+  margin-top: 15px;
+}
